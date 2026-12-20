@@ -17,21 +17,17 @@ export class ConfigService {
   readonly config = signal<AppConfig | null>(null);
 
   async loadConfig(): Promise<void> {
-    try {
-      const config = await firstValueFrom(
-        this.http.get<AppConfig>('/config.json')
-      );
-      this.config.set(config);
-    } catch (error) {
-      console.error('Failed to load configuration:', error);
-      // Set default config if loading fails
-      this.config.set({
-        backendUrl: 'https://ct.hype-42.infra.targuan.fr/api'
-      });
-    }
+    const config = await firstValueFrom(
+      this.http.get<AppConfig>('/config.json')
+    );
+    this.config.set(config);
   }
 
   getBackendUrl(): string {
-    return this.config()?.backendUrl ?? 'https://ct.hype-42.infra.targuan.fr/api';
+    const config = this.config();
+    if (!config) {
+      throw new Error('Configuration has not been loaded');
+    }
+    return config.backendUrl;
   }
 }

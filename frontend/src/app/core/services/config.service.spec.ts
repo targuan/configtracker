@@ -38,18 +38,18 @@ describe('ConfigService', () => {
     expect(service.getBackendUrl()).toBe('https://test.api.com/api');
   });
 
-  it('should use default config if loading fails', async () => {
+  it('should propagate config loading errors without setting a fallback', async () => {
     const promise = service.loadConfig();
 
     const req = httpMock.expectOne('/config.json');
     req.error(new ProgressEvent('error'));
 
-    await promise;
+    await expect(promise).rejects.toBeDefined();
 
-    expect(service.getBackendUrl()).toBe('https://ct.hype-42.infra.targuan.fr/api');
+    expect(service.config()).toBeNull();
   });
 
-  it('should return default backend URL when config is not loaded', () => {
-    expect(service.getBackendUrl()).toBe('https://ct.hype-42.infra.targuan.fr/api');
+  it('should throw when the backend URL is requested before config is loaded', () => {
+    expect(() => service.getBackendUrl()).toThrowError('Configuration has not been loaded');
   });
 });
