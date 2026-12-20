@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { DeviceService } from './device.service';
+import { ConfigService } from './config.service';
 
 describe('DeviceService', () => {
   let service: DeviceService;
@@ -8,7 +9,7 @@ describe('DeviceService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [DeviceService]
+      providers: [DeviceService, ConfigService]
     });
     service = TestBed.inject(DeviceService);
   });

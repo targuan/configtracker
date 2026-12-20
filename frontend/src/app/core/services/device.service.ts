@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { ConfigService } from './config.service';
 
 export interface Device {
   id: number;
@@ -20,7 +21,11 @@ export interface DeviceCreate {
 export class DeviceService {
 
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://ct.hype-42.infra.targuan.fr/api/inventory/devices';
+  private readonly configService = inject(ConfigService);
+
+  private get apiUrl(): string {
+    return `${this.configService.getBackendUrl()}/inventory/devices`;
+  }
 
   getAll(): Observable<Device[]> {
     return this.http.get<Device[]>(this.apiUrl);
